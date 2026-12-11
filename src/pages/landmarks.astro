@@ -1,6 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks';
+
+const heroImage = 'https://images.unsplash.com/photo-1513735492246-483525079686?auto=format&fit=crop&w=2000&q=85';
+const collage = [
+  'https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1548625149-d6e17b7cdff6?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=600&q=80',
+];
 ---
 
 <BaseLayout
@@ -9,52 +19,27 @@ import PageHeader from '../components/PageHeader.astro';
 >
   <PageHeader
     eyebrow="Carcar City, Cebu · Places & craftsmanship"
-    title="Four landmarks that tell Carcar's story"
-    subtitle="Explore the Carcar Rotunda, St. Catherine of Alexandria Church, Mercado Mansion, and Carcar Museum."
+    title="Heritage &amp; Landmarks"
+    subtitle="Follow Carcar's story through storied streets, ancestral architecture, living craft workshops, and nearby natural escapes."
+    heroImage={heroImage}
+    heroAlt="Heritage architecture and scenic streets in Cebu"
+    collage={collage}
   />
 
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-    <div class="grid gap-5 md:grid-cols-2">
-      <article class="rounded-2xl border border-leather/10 bg-white/70 p-6 dark:bg-white/5">
-        <p class="text-xs font-bold uppercase tracking-widest text-teal">Civic landmark</p>
-        <h2 class="mt-3 font-serif text-2xl font-bold">Carcar Rotunda</h2>
-        <p class="mt-3 leading-relaxed text-leather-muted dark:text-chalk/75">
-          A recognizable town landmark and a useful starting point for exploring the surrounding city. Take care around traffic and use designated pedestrian areas.
-        </p>
-      </article>
-      <article class="rounded-2xl border border-leather/10 bg-white/70 p-6 dark:bg-white/5">
-        <p class="text-xs font-bold uppercase tracking-widest text-teal">Faith &amp; community</p>
-        <h2 class="mt-3 font-serif text-2xl font-bold">St. Catherine of Alexandria Church</h2>
-        <p class="mt-3 leading-relaxed text-leather-muted dark:text-chalk/75">
-          An important place in the city's heritage and community life. It remains an active place of worship; check locally for visiting guidance and service times.
-        </p>
-      </article>
-      <article class="rounded-2xl border border-leather/10 bg-white/70 p-6 dark:bg-white/5">
-        <p class="text-xs font-bold uppercase tracking-widest text-teal">Heritage architecture</p>
-        <h2 class="mt-3 font-serif text-2xl font-bold">Mercado Mansion</h2>
-        <p class="mt-3 leading-relaxed text-leather-muted dark:text-chalk/75">
-          A noted heritage home that offers a glimpse into Carcar's architectural past. Confirm current access arrangements and respect private property.
-        </p>
-      </article>
-      <article class="rounded-2xl border border-leather/10 bg-white/70 p-6 dark:bg-white/5">
-        <p class="text-xs font-bold uppercase tracking-widest text-teal">Local history</p>
-        <h2 class="mt-3 font-serif text-2xl font-bold">Carcar Museum</h2>
-        <p class="mt-3 leading-relaxed text-leather-muted dark:text-chalk/75">
-          Make time for local stories and exhibits that help place the city's landmarks and traditions in context. Check current opening hours before visiting.
-        </p>
-      </article>
-    </div>
-  </section>
-
-  <section class="bg-leather px-4 py-12 text-chalk sm:px-6 sm:py-14">
-    <div class="mx-auto grid max-w-6xl gap-5 md:grid-cols-2 md:items-center">
+  <Section id="landmarks">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-5">
       <div>
-        <p class="text-xs font-bold uppercase tracking-widest text-mustard">Living heritage</p>
-        <h2 class="mt-3 font-serif text-3xl font-bold">Craft traditions are part of the story</h2>
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-teal dark:text-mustard-light">Places worth pausing for</p>
+        <h2 class="mt-2 font-serif text-3xl font-bold sm:text-4xl">Landmarks &amp; attractions</h2>
       </div>
-      <p class="leading-relaxed text-chalk/85">
-        Carcar is also known for its shoemaking tradition. When visiting a workshop or buying locally made goods, ask before taking photos and give makers room to work.
+      <p class="max-w-lg leading-relaxed text-leather-muted dark:text-chalk/70">
+        Build an unhurried route through religious, civic, craft, and natural landmarks. Access and opening times can change—confirm them before visiting.
       </p>
     </div>
-  </section>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {landmarks.map((landmark) => (
+        <LandmarkCard landmark={landmark} />
+      ))}
+    </div>
+  </Section>
 </BaseLayout>
