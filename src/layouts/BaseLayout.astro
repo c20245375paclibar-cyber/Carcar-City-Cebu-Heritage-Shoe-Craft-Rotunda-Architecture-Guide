@@ -32,6 +32,9 @@ const {
     </script>
   </head>
   <body class="flex min-h-screen flex-col bg-chalk font-sans text-leather-dark antialiased transition-colors dark:bg-[#1C130D] dark:text-chalk">
+    <div class="scroll-progress fixed inset-x-0 top-0 z-[60] h-1 pointer-events-none" aria-hidden="true">
+      <div class="scroll-progress__bar h-full origin-left scale-x-0 bg-mustard"></div>
+    </div>
     <a href="#main-content" class="sr-only z-50 rounded bg-mustard px-4 py-2 font-bold text-leather-dark focus:not-sr-only focus:absolute focus:left-4 focus:top-4">
       Skip to content
     </a>
@@ -40,5 +43,9 @@ const {
       <slot />
     </main>
     <Footer />
+    <script>
+      import { initAnimations } from '../scripts/animations.js';
+      initAnimations();
+    </script>
   </body>
 </html>
