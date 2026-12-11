@@ -62,7 +62,7 @@ const highlights = [
   title="Discover Carcar"
   description="Explore the heritage landmarks, local craftsmanship, and culture of Carcar City, Cebu."
 >
-  <section class="relative min-h-[680px] overflow-hidden bg-leather-dark text-chalk lg:min-h-[720px]">
+  <section data-home-intro class="relative min-h-[680px] overflow-hidden bg-leather-dark text-chalk lg:min-h-[720px]">
     <div class="absolute inset-0">
       <img
         src="/images/carcar-church.jpg"
@@ -78,20 +78,20 @@ const highlights = [
 
     <div class="relative mx-auto flex min-h-[680px] max-w-7xl items-end px-5 pb-16 sm:px-8 sm:pb-20 lg:min-h-[720px]">
       <div class="max-w-3xl">
-        <p class="mb-5 text-xs font-bold uppercase tracking-[0.28em] text-mustard-light sm:text-sm">Welcome to</p>
-        <h1 class="font-serif text-6xl font-bold leading-[0.88] sm:text-8xl">CARCAR</h1>
-        <p class="mt-7 max-w-2xl text-lg leading-relaxed text-chalk/90 sm:text-xl">
+        <p data-intro-eyebrow class="mb-5 text-xs font-bold uppercase tracking-[0.28em] text-mustard-light sm:text-sm">Welcome to</p>
+        <h1 data-intro-title class="font-serif text-6xl font-bold leading-[0.88] sm:text-8xl">CARCAR</h1>
+        <p data-intro-copy class="mt-7 max-w-2xl text-lg leading-relaxed text-chalk/90 sm:text-xl">
           Beyond the modern road lies an enduring heritage of faith, craftsmanship, food, and the quiet warmth of a Cebuano city.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="/visit/" class="rounded-full bg-mustard px-6 py-3.5 font-bold text-leather-dark transition hover:bg-mustard-light">Plan Your Visit</a>
-          <a href="/landmarks/" class="rounded-full border border-chalk/50 bg-leather-dark/20 px-6 py-3.5 font-bold text-chalk backdrop-blur-sm transition hover:border-chalk hover:bg-chalk hover:text-leather-dark">Explore Carcar</a>
+          <a data-intro-action href="/visit/" class="rounded-full bg-mustard px-6 py-3.5 font-bold text-leather-dark transition hover:bg-mustard-light">Plan Your Visit</a>
+          <a data-intro-action href="/landmarks/" class="rounded-full border border-chalk/50 bg-leather-dark/20 px-6 py-3.5 font-bold text-chalk backdrop-blur-sm transition hover:border-chalk hover:bg-chalk hover:text-leather-dark">Explore Carcar</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="bg-chalk py-16 dark:bg-[#1C130D] sm:py-20">
+  <section class="reveal bg-chalk py-16 dark:bg-[#1C130D] sm:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="grid gap-8 md:grid-cols-[180px_minmax(0,1fr)] lg:grid-cols-[220px_minmax(0,1fr)]">
         <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal dark:text-mustard-light">Carcar City, Cebu</p>
@@ -139,7 +139,7 @@ const highlights = [
     </div>
   </section>
 
-  <section class="border-y border-leather/10 bg-chalk-surface py-16 dark:border-chalk/10 dark:bg-white/[0.03] sm:py-20">
+  <section class="reveal border-y border-leather/10 bg-chalk-surface py-16 dark:border-chalk/10 dark:bg-white/[0.03] sm:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="mb-10">
         <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal dark:text-mustard-light">People · Craft · Culture · Experience</p>
@@ -160,7 +160,7 @@ const highlights = [
     </div>
   </section>
 
-  <section class="bg-leather py-16 text-chalk sm:py-20">
+  <section class="reveal bg-leather py-16 text-chalk sm:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
         <div>
@@ -186,7 +186,7 @@ const highlights = [
     </div>
   </section>
 
-  <section class="relative overflow-hidden bg-leather-dark text-chalk">
+  <section class="reveal relative overflow-hidden bg-leather-dark text-chalk">
     <img src="/images/festival-crowds.jpg" alt="Cebuano community celebration and festive street atmosphere" loading="lazy" width="2000" height="1100" class="absolute inset-0 h-full w-full object-cover opacity-55" />
     <div class="absolute inset-0 bg-gradient-to-r from-leather-dark/95 via-leather-dark/75 to-leather-dark/30"></div>
     <div class="relative mx-auto grid min-h-[520px] max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.2fr_0.8fr]">
