@@ -9,9 +9,9 @@ const links = [
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<header class="border-b border-leather/15 bg-chalk">
+<header class="border-b border-leather/15 bg-chalk dark:border-chalk/10 dark:bg-[#1C130D]">
   <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-    <a href="/" class="flex items-center gap-3 text-leather-dark" aria-label="Carcar City Heritage Guide home">
+    <a href="/" class="flex items-center gap-3 text-leather-dark dark:text-chalk" aria-label="Carcar City Heritage Guide home">
       <span class="grid size-11 place-items-center rounded-full bg-leather text-sm font-bold tracking-wide text-mustard">CC</span>
       <span>
         <span class="block font-serif text-lg font-bold leading-tight">Carcar City</span>
@@ -36,6 +36,28 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
           </a>
         );
       })}
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle dark mode"
+        class="ml-1 grid size-10 place-items-center rounded-full border border-leather/15 text-lg transition hover:bg-chalk-surface dark:border-chalk/20 dark:hover:bg-white/10"
+      >
+        <span id="theme-icon" aria-hidden="true">☾</span>
+      </button>
     </nav>
   </div>
 </header>
+
+<script is:inline>
+  const toggle = document.querySelector('#theme-toggle');
+  const icon = document.querySelector('#theme-icon');
+  const syncIcon = () => {
+    if (icon) icon.textContent = document.documentElement.classList.contains('dark') ? '☀' : '☾';
+  };
+  syncIcon();
+  toggle?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    syncIcon();
+  });
+</script>

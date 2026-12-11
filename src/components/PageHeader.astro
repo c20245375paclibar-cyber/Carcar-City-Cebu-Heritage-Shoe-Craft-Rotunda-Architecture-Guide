@@ -3,15 +3,67 @@ interface Props {
   eyebrow: string;
   title: string;
   subtitle: string;
+  heroImage?: string;
+  heroAlt?: string;
+  collage?: string[];
 }
 
-const { eyebrow, title, subtitle } = Astro.props;
+const {
+  eyebrow,
+  title,
+  subtitle,
+  heroImage,
+  heroAlt = 'Carcar heritage setting',
+  collage = [],
+} = Astro.props;
 ---
 
-<section class="bg-leather px-4 py-14 text-chalk border-b-4 border-mustard sm:px-6 sm:py-16">
-  <div class="mx-auto max-w-6xl">
-    <p class="mb-2 text-xs font-bold uppercase tracking-widest text-mustard">{eyebrow}</p>
-    <h1 class="mb-4 max-w-4xl font-serif text-3xl font-bold sm:text-5xl">{title}</h1>
-    <p class="max-w-2xl text-base leading-relaxed text-chalk/85 sm:text-lg">{subtitle}</p>
-  </div>
-</section>
+{heroImage ? (
+  <section class="relative overflow-hidden border-b-4 border-mustard bg-leather text-chalk">
+    <img
+      src={heroImage}
+      alt={heroAlt}
+      width="2000"
+      height="1100"
+      onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=80'"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-leather-dark/95 via-leather-dark/75 to-leather-dark/20"></div>
+    <div class="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+      <div class="grid items-end gap-8 lg:grid-cols-[1.25fr_0.75fr]">
+        <div>
+          <p class="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-mustard-light">{eyebrow}</p>
+          <h1 class="mb-5 max-w-4xl font-serif text-4xl font-bold leading-tight sm:text-6xl">{title}</h1>
+          <p class="max-w-2xl text-base leading-relaxed text-chalk/90 sm:text-xl">{subtitle}</p>
+        </div>
+        {collage.length > 0 && (
+          <div class="grid grid-cols-3 gap-2 rounded-2xl bg-black/20 p-2 backdrop-blur-sm">
+            {collage.map((image, index) => (
+              <img
+                src={image}
+                alt={`${title} visual detail ${index + 1}`}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                width="600"
+                height="450"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80'"
+                class:list={[
+                  'aspect-[4/5] w-full rounded-xl object-cover',
+                  index === 1 && 'mt-5',
+                  index === 2 && 'mt-10',
+                ]}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+) : (
+  <section class="border-b-4 border-mustard bg-leather px-4 py-14 text-chalk sm:px-6 sm:py-16">
+    <div class="mx-auto max-w-6xl">
+      <p class="mb-2 text-xs font-bold uppercase tracking-widest text-mustard">{eyebrow}</p>
+      <h1 class="mb-4 max-w-4xl font-serif text-3xl font-bold sm:text-5xl">{title}</h1>
+      <p class="max-w-2xl text-base leading-relaxed text-chalk/85 sm:text-lg">{subtitle}</p>
+    </div>
+  </section>
+)}
