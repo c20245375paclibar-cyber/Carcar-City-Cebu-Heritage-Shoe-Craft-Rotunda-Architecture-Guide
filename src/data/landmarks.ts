@@ -33,8 +33,8 @@ export const landmarks: Landmark[] = [
     location: 'Heritage District',
     description: 'A significant ancestral home that evokes the refined domestic architecture and family stories of old Carcar.',
     highlight: 'Best for: heritage architecture',
-    image: '/images/heritage-house.jpg',
-    alt: 'Historic house with traditional architectural character',
+    image: '/images/mercado-mansion.jpg',
+    alt: 'Historic Mercado Mansion heritage house in Carcar',
   },
   {
     name: 'Carcar Museum',
