@@ -93,13 +93,47 @@ const highlights = [
 
   <section class="bg-chalk py-16 dark:bg-[#1C130D] sm:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+      <div class="grid gap-8 md:grid-cols-[180px_minmax(0,1fr)] lg:grid-cols-[220px_minmax(0,1fr)]">
         <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal dark:text-mustard-light">Carcar City, Cebu</p>
-        <div>
-          <h2 class="font-serif text-4xl font-bold leading-tight sm:text-6xl">At the heart of South Cebu, tradition meets everyday life.</h2>
+        <div class="min-w-0">
+          <h2 class="max-w-4xl break-words font-serif text-4xl font-bold leading-[1.02] sm:text-5xl lg:text-6xl">
+            At the heart of South Cebu, tradition meets everyday life.
+          </h2>
           <p class="mt-6 max-w-3xl text-lg leading-relaxed text-leather-muted dark:text-chalk/70">
             Carcar is a small city with a generous story. Heritage houses, coral-stone churches, family-run shoemakers, celebrated food, and neighborhood festivals create an experience rooted in people.
           </p>
+
+          <div class="mt-8 grid gap-4 sm:grid-cols-[1.35fr_0.65fr]">
+            <figure class="group relative min-h-[260px] overflow-hidden rounded-2xl bg-leather-dark sm:min-h-[300px]">
+              <img
+                src="/images/carcar-historical-marker.jpg"
+                alt="Historic landmark and heritage setting in Carcar"
+                loading="lazy"
+                width="1400"
+                height="900"
+                class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-leather-dark/85 via-leather-dark/10 to-transparent"></div>
+              <figcaption class="absolute bottom-0 left-0 p-5 text-chalk sm:p-6">
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-mustard-light">Heritage streets</span>
+                <span class="mt-1 block font-serif text-2xl font-bold">History you can walk through</span>
+              </figcaption>
+            </figure>
+
+            <div class="grid gap-4 grid-rows-2">
+              <div class="flex flex-col justify-between rounded-2xl border border-leather/10 bg-chalk-surface p-5 dark:border-chalk/10 dark:bg-white/5">
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-teal dark:text-mustard-light">Known for</span>
+                <strong class="mt-5 font-serif text-3xl leading-tight">Living craft &amp; local flavor</strong>
+              </div>
+              <a href="/landmarks/" class="group flex items-end justify-between rounded-2xl bg-teal p-5 text-white transition hover:bg-teal-light">
+                <span>
+                  <span class="block text-xs font-bold uppercase tracking-[0.18em] text-chalk/75">Next stop</span>
+                  <strong class="mt-2 block font-serif text-2xl">Explore landmarks</strong>
+                </span>
+                <span class="grid size-10 place-items-center rounded-full border border-white/40 text-xl transition group-hover:translate-x-1">→</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
