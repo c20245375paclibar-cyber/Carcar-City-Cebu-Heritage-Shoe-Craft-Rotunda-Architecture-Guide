@@ -1,98 +1,183 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
+
+const pillars = [
+  {
+    number: '01',
+    label: 'The Makers',
+    title: 'Craft shaped by patient hands',
+    text: 'Carcar is known for family shoe workshops, leather craft, and generations of Cebuano skill.',
+    image: '/images/shoemaking.jpg',
+    alt: 'Shoemaker working with traditional leather materials',
+  },
+  {
+    number: '02',
+    label: 'The People',
+    title: 'Warmth at the heart of every visit',
+    text: 'Markets, churches, homes, and workshops reveal a community rooted in hospitality and faith.',
+    image: '/images/community-culture.jpg',
+    alt: 'People sharing a warm moment in community',
+  },
+  {
+    number: '03',
+    label: 'The Culture',
+    title: 'Celebration with a sense of place',
+    text: 'Kabkaban dances, processions, and town festivities carry stories across generations.',
+    image: '/images/sinulog-cebu.jpg',
+    alt: 'Colorful cultural celebration in Cebu',
+  },
+  {
+    number: '04',
+    label: 'The Experience',
+    title: 'Taste the character of the south',
+    text: 'Pork, chicharon, roadside delicacies, and heritage flavors make every stop memorable.',
+    image: '/images/lantern-festival.jpg',
+    alt: 'Warm local festival atmosphere',
+  },
+];
+
+const highlights = [
+  {
+    title: 'St. Catherine of Alexandria Church',
+    location: 'Poblacion',
+    image: '/images/carcar-church.jpg',
+    alt: 'Saint Catherine of Alexandria Church',
+  },
+  {
+    title: 'Carcar Heritage Landmark',
+    location: 'City Center',
+    image: '/images/carcar-historical-marker.jpg',
+    alt: 'Historic marker in Carcar',
+  },
+  {
+    title: 'Kabkaban Celebration',
+    location: 'Carcar Streets',
+    image: '/images/sinulog-parade.jpg',
+    alt: 'Cultural parade with colorful performances',
+  },
+];
 ---
 
 <BaseLayout
   title="Discover Carcar"
   description="Explore the heritage landmarks, local craftsmanship, and culture of Carcar City, Cebu."
 >
-  <PageHeader
-    eyebrow="Carcar City, Cebu · Philippines"
-    title="A heritage city shaped by craft, culture, and community"
-    subtitle="Discover Carcar's historic character, meet the traditions that keep it thriving, and plan a thoughtful visit."
-    heroImage="/images/carcar-church.jpg"
-    heroAlt="Saint Catherine of Alexandria Church in Carcar, Cebu"
-    collage={[
-      '/images/carcar-historical-marker.jpg',
-      '/images/shoemaking.jpg',
-      '/images/festival-crowd.jpg',
-    ]}
-  />
-
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-    <div class="grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-center">
-      <div>
-        <p class="mb-3 text-xs font-bold uppercase tracking-widest text-teal">Welcome to Carcar</p>
-        <h2 class="mb-4 max-w-2xl font-serif text-3xl font-bold text-leather-dark dark:text-chalk sm:text-4xl">
-          Take the slower road through local history.
-        </h2>
-        <p class="max-w-2xl leading-relaxed text-leather-muted dark:text-chalk/75">
-          From heritage architecture to the skill of local makers, Carcar tells its story in places, celebrations, and everyday work. Use this guide to explore with curiosity and respect.
-        </p>
-        <a href="/landmarks/" class="mt-6 inline-flex rounded-full bg-teal px-5 py-3 font-bold text-white transition hover:bg-teal-light">
-          Explore the landmarks
-        </a>
-      </div>
-      <aside class="rounded-2xl border border-leather/10 bg-chalk-surface p-6 dark:border-chalk/10 dark:bg-white/5">
-        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-leather-muted dark:text-mustard">The Carcar story</p>
-        <p class="font-serif text-2xl font-bold text-leather-dark dark:text-chalk">Heritage is something people keep making.</p>
-        <p class="mt-3 leading-relaxed text-leather-muted dark:text-chalk/75">
-          Architecture, celebrations, and crafts connect generations and give the city its distinctive character.
-        </p>
-      </aside>
+  <section class="relative min-h-[680px] overflow-hidden bg-leather-dark text-chalk lg:min-h-[720px]">
+    <div class="absolute inset-0">
+      <img
+        src="/images/carcar-church.jpg"
+        alt="Saint Catherine of Alexandria Church in Carcar, Cebu"
+        width="2000"
+        height="1200"
+        fetchpriority="high"
+        class="h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-leather-dark/95 via-leather-dark/65 to-leather-dark/10"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-leather-dark/55 via-transparent to-transparent"></div>
     </div>
-  </section>
 
-  <section class="bg-chalk-surface py-12 dark:bg-white/5 sm:py-16">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p class="mb-2 text-xs font-bold uppercase tracking-widest text-teal">Explore the guide</p>
-          <h2 class="font-serif text-3xl font-bold text-leather-dark dark:text-chalk">Find your way into Carcar City</h2>
+    <div class="relative mx-auto flex min-h-[680px] max-w-6xl items-end px-4 pb-16 sm:px-6 sm:pb-20 lg:min-h-[720px]">
+      <div class="max-w-3xl">
+        <p class="mb-5 text-xs font-bold uppercase tracking-[0.28em] text-mustard-light sm:text-sm">Welcome to</p>
+        <h1 class="font-serif text-6xl font-bold leading-[0.88] sm:text-8xl">CARCAR</h1>
+        <p class="mt-7 max-w-2xl text-lg leading-relaxed text-chalk/90 sm:text-xl">
+          Beyond the modern road lies an enduring heritage of faith, craftsmanship, food, and the quiet warmth of a Cebuano city.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/visit/" class="rounded-full bg-mustard px-6 py-3.5 font-bold text-leather-dark transition hover:bg-mustard-light">Plan Your Visit</a>
+          <a href="/landmarks/" class="rounded-full border border-chalk/50 bg-leather-dark/20 px-6 py-3.5 font-bold text-chalk backdrop-blur-sm transition hover:border-chalk hover:bg-chalk hover:text-leather-dark">Explore Carcar</a>
         </div>
-        <p class="max-w-lg text-sm leading-relaxed text-leather-muted dark:text-chalk/70">Start with the places, traditions, and practical details that make a visit more meaningful.</p>
-      </div>
-      <div class="grid gap-5 md:grid-cols-3">
-        <a href="/landmarks/" class="group overflow-hidden rounded-2xl bg-chalk shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-[#2B2018]">
-          <img src="/images/carcar-church.jpg" alt="Historic Carcar church and heritage district" loading="lazy" width="900" height="560" class="aspect-[16/9] w-full object-cover transition duration-700 group-hover:scale-105" />
-          <div class="p-6">
-            <span class="text-xs font-bold uppercase tracking-widest text-teal">01 · Places</span>
-            <h3 class="mt-3 font-serif text-2xl font-bold text-leather-dark group-hover:text-teal dark:text-chalk">Heritage &amp; landmarks</h3>
-            <p class="mt-2 leading-relaxed text-leather-muted dark:text-chalk/70">A starting point for exploring historic spaces and local craft.</p>
-          </div>
-        </a>
-        <a href="/festivals/" class="group overflow-hidden rounded-2xl bg-chalk shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-[#2B2018]">
-          <img src="/images/sinulog-parade.jpg" alt="Vibrant Cebu festival parade" loading="lazy" width="900" height="560" class="aspect-[16/9] w-full object-cover transition duration-700 group-hover:scale-105" />
-          <div class="p-6">
-            <span class="text-xs font-bold uppercase tracking-widest text-teal">02 · Culture</span>
-            <h3 class="mt-3 font-serif text-2xl font-bold text-leather-dark group-hover:text-teal dark:text-chalk">Kabkaban &amp; culture</h3>
-            <p class="mt-2 leading-relaxed text-leather-muted dark:text-chalk/70">Learn about the city's festival spirit and living traditions.</p>
-          </div>
-        </a>
-        <a href="/visit/" class="group overflow-hidden rounded-2xl bg-chalk shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-[#2B2018]">
-          <img src="/images/festival-crowds.jpg" alt="Visitors and performers at a lively cultural gathering" loading="lazy" width="900" height="560" class="aspect-[16/9] w-full object-cover transition duration-700 group-hover:scale-105" />
-          <div class="p-6">
-            <span class="text-xs font-bold uppercase tracking-widest text-teal">03 · Planning</span>
-            <h3 class="mt-3 font-serif text-2xl font-bold text-leather-dark group-hover:text-teal dark:text-chalk">Plan a visit</h3>
-            <p class="mt-2 leading-relaxed text-leather-muted dark:text-chalk/70">Prepare for a considerate, locally minded day in Carcar.</p>
-          </div>
-        </a>
       </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-    <div class="mb-6">
-      <p class="mb-2 text-xs font-bold uppercase tracking-widest text-teal">Start with these places</p>
-      <h2 class="font-serif text-3xl font-bold text-leather-dark dark:text-chalk">Four Carcar landmarks</h2>
+  <section class="bg-chalk py-16 dark:bg-[#1C130D] sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal dark:text-mustard-light">Carcar City, Cebu</p>
+        <div>
+          <h2 class="font-serif text-4xl font-bold leading-tight sm:text-6xl">At the heart of South Cebu, tradition meets everyday life.</h2>
+          <p class="mt-6 max-w-3xl text-lg leading-relaxed text-leather-muted dark:text-chalk/70">
+            Carcar is a small city with a generous story. Heritage houses, coral-stone churches, family-run shoemakers, celebrated food, and neighborhood festivals create an experience rooted in people.
+          </p>
+        </div>
+      </div>
     </div>
-    <ul class="grid gap-3 sm:grid-cols-2">
-      <li class="rounded-xl border border-leather/10 bg-white/70 p-4 font-semibold dark:bg-white/5">Carcar Rotunda</li>
-      <li class="rounded-xl border border-leather/10 bg-white/70 p-4 font-semibold dark:bg-white/5">St. Catherine of Alexandria Church</li>
-      <li class="rounded-xl border border-leather/10 bg-white/70 p-4 font-semibold dark:bg-white/5">Mercado Mansion</li>
-      <li class="rounded-xl border border-leather/10 bg-white/70 p-4 font-semibold dark:bg-white/5">Carcar Museum</li>
-    </ul>
-    <a href="/landmarks/" class="mt-5 inline-flex font-bold text-teal underline-offset-4 hover:underline">View landmark guide</a>
+  </section>
+
+  <section class="border-y border-leather/10 bg-chalk-surface py-16 dark:border-chalk/10 dark:bg-white/[0.03] sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mb-10">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal dark:text-mustard-light">People · Craft · Culture · Experience</p>
+        <h2 class="mt-3 font-serif text-4xl font-bold sm:text-5xl">The character of Carcar</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {pillars.map((pillar) => (
+          <article class="group">
+            <div class="overflow-hidden rounded-2xl bg-chalk shadow-sm dark:bg-[#2B2018]">
+              <img src={pillar.image} alt={pillar.alt} loading="lazy" width="700" height="700" class="aspect-square w-full object-cover transition duration-700 group-hover:scale-105" />
+            </div>
+            <p class="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-teal dark:text-mustard-light">{pillar.number} — {pillar.label}</p>
+            <h3 class="mt-2 font-serif text-2xl font-bold">{pillar.title}</h3>
+            <p class="mt-3 leading-relaxed text-leather-muted dark:text-chalk/70">{pillar.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-leather py-16 text-chalk sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-mustard-light">Explore Carcar</p>
+          <h2 class="mt-3 font-serif text-4xl font-bold sm:text-5xl">Best of the city</h2>
+        </div>
+        <p class="max-w-2xl text-lg leading-relaxed text-chalk/75">
+          A curated introduction to heritage places, living traditions, and the unforgettable moments that make Carcar worth slowing down for.
+        </p>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {highlights.map((item) => (
+          <a href="/landmarks/" class="group relative min-h-[420px] overflow-hidden rounded-2xl">
+            <img src={item.image} alt={item.alt} loading="lazy" width="900" height="1100" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-leather-dark/95 via-leather-dark/10 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-mustard-light">{item.location}</p>
+              <h3 class="mt-2 font-serif text-2xl font-bold">{item.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden bg-leather-dark text-chalk">
+    <img src="/images/festival-crowds.jpg" alt="Cebuano community celebration and festive street atmosphere" loading="lazy" width="2000" height="1100" class="absolute inset-0 h-full w-full object-cover opacity-55" />
+    <div class="absolute inset-0 bg-gradient-to-r from-leather-dark/95 via-leather-dark/75 to-leather-dark/30"></div>
+    <div class="relative mx-auto grid min-h-[520px] max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.2fr_0.8fr]">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-mustard-light">Stories continue in Carcar</p>
+        <h2 class="mt-4 max-w-3xl font-serif text-5xl font-bold leading-tight sm:text-7xl">Open a chapter. The city answers.</h2>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-chalk/85">
+          Walk the heritage streets, watch skilled hands at work, share a local table, and meet the traditions that keep South Cebu alive.
+        </p>
+        <a href="/festivals/" class="mt-8 inline-flex rounded-full bg-chalk px-6 py-3.5 font-bold text-leather-dark transition hover:bg-mustard">Discover the culture</a>
+      </div>
+      <div class="grid grid-cols-3 gap-3 rounded-2xl border border-chalk/20 bg-leather-dark/30 p-4 backdrop-blur-sm">
+        <div class="border-r border-chalk/20 pr-3">
+          <strong class="block font-serif text-3xl">6+</strong>
+          <span class="mt-1 block text-xs uppercase tracking-wider text-chalk/70">Landmarks</span>
+        </div>
+        <div class="border-r border-chalk/20 pr-3">
+          <strong class="block font-serif text-3xl">4+</strong>
+          <span class="mt-1 block text-xs uppercase tracking-wider text-chalk/70">Celebrations</span>
+        </div>
+        <div>
+          <strong class="block font-serif text-3xl">1</strong>
+          <span class="mt-1 block text-xs uppercase tracking-wider text-chalk/70">Heritage City</span>
+        </div>
+      </div>
+    </div>
   </section>
 </BaseLayout>
