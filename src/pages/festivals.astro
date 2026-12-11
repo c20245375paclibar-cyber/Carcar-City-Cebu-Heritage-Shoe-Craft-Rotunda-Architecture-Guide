@@ -5,36 +5,36 @@ import Section from '../components/Section.astro';
 import FestivalCard from '../components/FestivalCard.astro';
 import { festivals } from '../data/festivals';
 
-const festivalHero = 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=2000&q=85';
+const festivalHero = '/images/sinulog-parade.jpg';
 const previewStrip = [
-  'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=600&q=80',
+  '/images/festival-crowd.jpg',
+  '/images/sinulog-cebu.jpg',
+  '/images/lantern-festival.jpg',
 ];
 
 const tips = [
   {
     title: 'Respectful cultural etiquette',
     text: 'Dress modestly for churches and formal ceremonies. Ask before entering a private procession or taking close portraits.',
-    image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80',
+    image: '/images/community-culture.jpg',
     alt: 'Friends enjoying local culture with respectful warmth',
   },
   {
     title: 'Photography and personal space',
     text: 'Follow performer, police, and venue instructions. Never block a dance line or put a camera in someone’s face without consent.',
-    image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80',
+    image: '/images/camera-event.jpg',
     alt: 'Traveler photographing a colorful event',
   },
   {
     title: 'Crowds and transit',
     text: 'Arrive early, keep your route and exit in mind, and use designated drop-off areas. Light layers make long outdoor waits easier.',
-    image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80',
+    image: '/images/festival-crowds.jpg',
     alt: 'Crowds moving through a bright outdoor festival',
   },
   {
     title: 'Weather and attire',
     text: 'South Cebu can be hot and rainy. Carry water, sun protection, a light rain layer, and comfortable closed shoes.',
-    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
+    image: '/images/waterfall.jpg',
     alt: 'Travelers prepared for a warm and changing outdoor climate',
   },
 ];
@@ -83,7 +83,7 @@ const tips = [
               loading="lazy"
               width="900"
               height="700"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80'"
+              onerror="this.onerror=null;this.src='/images/festival-crowd.jpg'"
               class="h-56 w-full object-cover sm:h-full md:h-56 lg:h-full"
             />
             <div class="p-5 sm:p-6">

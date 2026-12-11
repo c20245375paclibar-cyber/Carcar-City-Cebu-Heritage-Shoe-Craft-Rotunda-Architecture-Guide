@@ -11,6 +11,13 @@ import PageHeader from '../components/PageHeader.astro';
     eyebrow="Carcar City, Cebu · Philippines"
     title="A heritage city shaped by craft, culture, and community"
     subtitle="Discover Carcar's historic character, meet the traditions that keep it thriving, and plan a thoughtful visit."
+    heroImage="/images/carcar-church.jpg"
+    heroAlt="Saint Catherine of Alexandria Church in Carcar, Cebu"
+    collage={[
+      '/images/carcar-historical-marker.jpg',
+      '/images/shoemaking.jpg',
+      '/images/festival-crowd.jpg',
+    ]}
   />
 
   <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
@@ -47,20 +54,29 @@ import PageHeader from '../components/PageHeader.astro';
         <p class="max-w-lg text-sm leading-relaxed text-leather-muted dark:text-chalk/70">Start with the places, traditions, and practical details that make a visit more meaningful.</p>
       </div>
       <div class="grid gap-5 md:grid-cols-3">
-        <a href="/landmarks/" class="group rounded-2xl bg-chalk p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-[#2B2018]">
-          <span class="text-xs font-bold uppercase tracking-widest text-teal">01 · Places</span>
-          <h3 class="mt-3 font-serif text-2xl font-bold text-leather-dark group-hover:text-teal dark:text-chalk">Heritage &amp; landmarks</h3>
-          <p class="mt-2 leading-relaxed text-leather-muted dark:text-chalk/70">A starting point for exploring historic spaces and local craft.</p>
+        <a href="/landmarks/" class="group overflow-hidden rounded-2xl bg-chalk shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-[#2B2018]">
+          <img src="/images/carcar-church.jpg" alt="Historic Carcar church and heritage district" loading="lazy" width="900" height="560" class="aspect-[16/9] w-full object-cover transition duration-700 group-hover:scale-105" />
+          <div class="p-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-teal">01 · Places</span>
+            <h3 class="mt-3 font-serif text-2xl font-bold text-leather-dark group-hover:text-teal dark:text-chalk">Heritage &amp; landmarks</h3>
+            <p class="mt-2 leading-relaxed text-leather-muted dark:text-chalk/70">A starting point for exploring historic spaces and local craft.</p>
+          </div>
         </a>
-        <a href="/festivals/" class="group rounded-2xl bg-chalk p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-[#2B2018]">
-          <span class="text-xs font-bold uppercase tracking-widest text-teal">02 · Culture</span>
-          <h3 class="mt-3 font-serif text-2xl font-bold text-leather-dark group-hover:text-teal dark:text-chalk">Kabkaban &amp; culture</h3>
-          <p class="mt-2 leading-relaxed text-leather-muted dark:text-chalk/70">Learn about the city's festival spirit and living traditions.</p>
+        <a href="/festivals/" class="group overflow-hidden rounded-2xl bg-chalk shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-[#2B2018]">
+          <img src="/images/sinulog-parade.jpg" alt="Vibrant Cebu festival parade" loading="lazy" width="900" height="560" class="aspect-[16/9] w-full object-cover transition duration-700 group-hover:scale-105" />
+          <div class="p-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-teal">02 · Culture</span>
+            <h3 class="mt-3 font-serif text-2xl font-bold text-leather-dark group-hover:text-teal dark:text-chalk">Kabkaban &amp; culture</h3>
+            <p class="mt-2 leading-relaxed text-leather-muted dark:text-chalk/70">Learn about the city's festival spirit and living traditions.</p>
+          </div>
         </a>
-        <a href="/visit/" class="group rounded-2xl bg-chalk p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-[#2B2018]">
-          <span class="text-xs font-bold uppercase tracking-widest text-teal">03 · Planning</span>
-          <h3 class="mt-3 font-serif text-2xl font-bold text-leather-dark group-hover:text-teal dark:text-chalk">Plan a visit</h3>
-          <p class="mt-2 leading-relaxed text-leather-muted dark:text-chalk/70">Prepare for a considerate, locally minded day in Carcar.</p>
+        <a href="/visit/" class="group overflow-hidden rounded-2xl bg-chalk shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:bg-[#2B2018]">
+          <img src="/images/festival-crowds.jpg" alt="Visitors and performers at a lively cultural gathering" loading="lazy" width="900" height="560" class="aspect-[16/9] w-full object-cover transition duration-700 group-hover:scale-105" />
+          <div class="p-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-teal">03 · Planning</span>
+            <h3 class="mt-3 font-serif text-2xl font-bold text-leather-dark group-hover:text-teal dark:text-chalk">Plan a visit</h3>
+            <p class="mt-2 leading-relaxed text-leather-muted dark:text-chalk/70">Prepare for a considerate, locally minded day in Carcar.</p>
+          </div>
         </a>
       </div>
     </div>
