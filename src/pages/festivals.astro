@@ -1,16 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import Section from '../components/Section.astro';
 import FestivalCard from '../components/FestivalCard.astro';
 import { festivals } from '../data/festivals';
-
-const festivalHero = '/images/sinulog-parade.jpg';
-const previewStrip = [
-  '/images/festival-crowd.jpg',
-  '/images/sinulog-cebu.jpg',
-  '/images/lantern-festival.jpg',
-];
 
 const tips = [
   {
@@ -44,56 +35,77 @@ const tips = [
   title="Kabkaban & Culture"
   description="Learn about the Kabkaban Festival and the living culture of Carcar City, Cebu."
 >
-  <PageHeader
-    eyebrow="Carcar City, Cebu · Celebration & community"
-    title="Festivals &amp; Cultural Calendar"
-    subtitle="Experience Carcar through music, processions, street dance, seasonal traditions, and the generous spirit of its communities."
-    heroImage={festivalHero}
-    heroAlt="Vibrant cultural festival with performers and crowds"
-    collage={previewStrip}
-  />
+  <section class="relative min-h-[610px] overflow-hidden bg-leather-dark text-chalk lg:min-h-[660px]">
+    <img src="/images/sinulog-parade.jpg" alt="Vibrant Filipino festival parade" width="2000" height="1200" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-r from-leather-dark/95 via-leather-dark/70 to-leather-dark/10"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-leather-dark/75 via-transparent to-transparent"></div>
+    <div class="relative mx-auto flex min-h-[610px] max-w-7xl items-end px-5 pb-16 sm:px-8 lg:min-h-[660px]">
+      <div class="max-w-4xl">
+        <p class="mb-5 text-xs font-bold uppercase tracking-[0.28em] text-mustard-light sm:text-sm">Celebration &amp; community</p>
+        <h1 class="font-serif text-6xl font-bold leading-[0.92] sm:text-8xl">Festivals &amp; Cultural Calendar</h1>
+        <p class="mt-7 max-w-2xl text-lg leading-relaxed text-chalk/90 sm:text-xl">
+          Music, processions, street dance, seasonal traditions, and the generous spirit of Carcar's communities.
+        </p>
+      </div>
+    </div>
+  </section>
 
-  <Section id="festival-calendar" tone="surface">
-    <div class="mb-8">
-      <p class="text-xs font-bold uppercase tracking-[0.18em] text-teal dark:text-mustard-light">Around the year</p>
-      <h2 class="mt-2 font-serif text-3xl font-bold sm:text-4xl">Annual festivals &amp; cultural events</h2>
-      <p class="mt-3 max-w-3xl leading-relaxed text-leather-muted dark:text-chalk/70">
-        Dates can move with local announcements and weather. Confirm the current schedule with city organizers before making travel plans.
-      </p>
+  <section class="bg-chalk py-16 dark:bg-[#1C130D] sm:py-20">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="grid gap-8 md:grid-cols-[220px_minmax(0,1fr)]">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal dark:text-mustard-light">Around the year</p>
+        <div>
+          <h2 class="max-w-4xl font-serif text-4xl font-bold leading-tight sm:text-6xl">The city's calendar is a living tapestry.</h2>
+          <p class="mt-6 max-w-3xl text-lg leading-relaxed text-leather-muted dark:text-chalk/70">
+            Festival dates and activities may change. Confirm current schedules with local organizers before planning a celebration-focused visit.
+          </p>
+        </div>
+      </div>
     </div>
-    <div class="grid gap-7">
-      {festivals.map((festival, index) => (
-        <FestivalCard festival={festival} index={index} />
-      ))}
-    </div>
-  </Section>
+  </section>
 
-  <Section id="visitor-tips" tone="white">
-    <div class="mb-8 max-w-3xl">
-      <p class="text-xs font-bold uppercase tracking-[0.18em] text-teal dark:text-mustard-light">A thoughtful celebration</p>
-      <h2 class="mt-2 font-serif text-3xl font-bold sm:text-4xl">Visitor etiquette &amp; travel tips</h2>
+  <section class="bg-chalk-surface py-16 dark:bg-white/[0.03] sm:py-20">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="mb-10">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal dark:text-mustard-light">Annual celebrations</p>
+        <h2 class="mt-3 font-serif text-4xl font-bold sm:text-5xl">Festivals &amp; cultural events</h2>
+      </div>
+      <div class="grid gap-7">
+        {festivals.map((festival, index) => (
+          <FestivalCard festival={festival} index={index} />
+        ))}
+      </div>
     </div>
-    <div class="grid gap-5 md:grid-cols-2">
-      {tips.map((tip, index) => (
-        <article class="group overflow-hidden rounded-2xl border border-leather/10 bg-white shadow-sm dark:border-chalk/10 dark:bg-[#2B2018]">
-          <div class="grid sm:grid-cols-[0.85fr_1.15fr] md:grid-cols-1 lg:grid-cols-[0.85fr_1.15fr]">
-            <img
-              src={tip.image}
-              alt={tip.alt}
-              loading="lazy"
-              width="900"
-              height="700"
-              onerror="this.onerror=null;this.src='/images/festival-crowd.jpg'"
-              class="h-56 w-full object-cover sm:h-full md:h-56 lg:h-full"
-            />
-            <div class="p-5 sm:p-6">
-              <span class="text-xs font-bold uppercase tracking-widest text-mustard dark:text-mustard-light">0{index + 1}</span>
-              <h3 class="mt-2 font-serif text-2xl font-bold">{tip.title}</h3>
-              <p class="mt-3 leading-relaxed text-leather-muted dark:text-chalk/70">{tip.text}</p>
+  </section>
+
+  <section class="bg-chalk py-16 dark:bg-[#1C130D] sm:py-20">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="mb-10 grid gap-8 md:grid-cols-[220px_minmax(0,1fr)]">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal dark:text-mustard-light">A thoughtful celebration</p>
+        <h2 class="font-serif text-4xl font-bold sm:text-5xl">Visitor etiquette &amp; travel tips</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        {tips.map((tip, index) => (
+          <article class="group overflow-hidden rounded-2xl border border-leather/10 bg-white shadow-sm dark:border-chalk/10 dark:bg-[#2B2018]">
+            <div class="grid sm:grid-cols-[0.85fr_1.15fr] md:grid-cols-1 lg:grid-cols-[0.85fr_1.15fr]">
+              <img
+                src={tip.image}
+                alt={tip.alt}
+                loading="lazy"
+                width="900"
+                height="700"
+                onerror="this.onerror=null;this.src='/images/festival-crowd.jpg'"
+                class="h-56 w-full object-cover sm:h-full md:h-56 lg:h-full"
+              />
+              <div class="p-5 sm:p-6">
+                <span class="text-xs font-bold uppercase tracking-widest text-mustard dark:text-mustard-light">0{index + 1}</span>
+                <h3 class="mt-2 font-serif text-2xl font-bold">{tip.title}</h3>
+                <p class="mt-3 leading-relaxed text-leather-muted dark:text-chalk/70">{tip.text}</p>
+              </div>
             </div>
-          </div>
-        </article>
-      ))}
+          </article>
+        ))}
+      </div>
     </div>
-  </Section>
+  </section>
 </BaseLayout>
