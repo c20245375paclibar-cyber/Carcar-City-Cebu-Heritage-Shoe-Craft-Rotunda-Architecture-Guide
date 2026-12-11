@@ -1,0 +1,41 @@
+---
+const links = [
+  { href: '/', label: 'Overview' },
+  { href: '/landmarks/', label: 'Landmarks' },
+  { href: '/festivals/', label: 'Festivals' },
+  { href: '/visit/', label: 'Plan a Visit' },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="border-b border-leather/15 bg-chalk">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
+    <a href="/" class="flex items-center gap-3 text-leather-dark" aria-label="Carcar City Heritage Guide home">
+      <span class="grid size-11 place-items-center rounded-full bg-leather text-sm font-bold tracking-wide text-mustard">CC</span>
+      <span>
+        <span class="block font-serif text-lg font-bold leading-tight">Carcar City</span>
+        <span class="block text-xs uppercase tracking-[0.16em] text-leather-muted">Heritage Guide</span>
+      </span>
+    </a>
+
+    <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-x-1 gap-y-2 text-sm font-semibold">
+      {links.map(({ href, label }) => {
+        const isActive = currentPath === href.replace(/\/$/, '') || (href === '/' && currentPath === '/');
+
+        return (
+          <a
+            href={href}
+            aria-current={isActive ? 'page' : undefined}
+            class:list={[
+              'rounded-full px-3 py-2 transition-colors hover:bg-chalk-surface hover:text-teal',
+              isActive && 'bg-leather text-chalk hover:bg-leather hover:text-chalk',
+            ]}
+          >
+            {label}
+          </a>
+        );
+      })}
+    </nav>
+  </div>
+</header>

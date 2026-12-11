@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="Plan a Visit"
+  description="Practical tips for planning a respectful visit to Carcar City, Cebu."
+>
+  <PageHeader
+    eyebrow="Visitor information"
+    title="Make room for a thoughtful visit"
+    subtitle="A little preparation helps you enjoy Carcar while respecting the people, places, and traditions that make it special."
+  />
+
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="grid gap-5 md:grid-cols-3">
+      <article class="rounded-2xl bg-chalk-surface p-6 dark:bg-white/5">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal">Before you go</span>
+        <h2 class="mt-3 font-serif text-2xl font-bold">Check current details</h2>
+        <p class="mt-3 leading-relaxed text-leather-muted dark:text-chalk/75">
+          Confirm transport, opening hours, event schedules, and any local visitor guidance with current local sources. Conditions and schedules may change.
+        </p>
+      </article>
+      <article class="rounded-2xl bg-chalk-surface p-6 dark:bg-white/5">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal">While exploring</span>
+        <h2 class="mt-3 font-serif text-2xl font-bold">Travel with care</h2>
+        <p class="mt-3 leading-relaxed text-leather-muted dark:text-chalk/75">
+          Stay aware around roads, use public spaces responsibly, and ask permission before entering private property or photographing people.
+        </p>
+      </article>
+      <article class="rounded-2xl bg-chalk-surface p-6 dark:bg-white/5">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal">Support locally</span>
+        <h2 class="mt-3 font-serif text-2xl font-bold">Make your visit count</h2>
+        <p class="mt-3 leading-relaxed text-leather-muted dark:text-chalk/75">
+          Consider local eateries, shops, and makers. Follow posted guidance at places of worship and heritage sites, and take your litter with you.
+        </p>
+      </article>
+    </div>
+
+    <div class="mt-8 rounded-2xl border border-teal/20 bg-teal/5 p-6 dark:bg-teal/10">
+      <h2 class="font-serif text-2xl font-bold">A note about this guide</h2>
+      <p class="mt-3 max-w-3xl leading-relaxed text-leather-muted dark:text-chalk/75">
+        This is a non-commercial educational project, not an official tourism service. For current travel, accessibility, event, or site information, please verify details with local authorities and venue operators.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
