@@ -45,7 +45,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     const resend = new Resend(apiKey);
     const to = import.meta.env.CONTACT_TO_EMAIL || 'c20245375.paclibar@csav.edu.ph';
-    const from = import.meta.env.CONTACT_FROM_EMAIL || 'c20245375.paclibar@csav.edu.ph';
+    const from = import.meta.env.CONTACT_FROM_EMAIL || 'onboarding@resend.dev';
 
     const result = await resend.emails.send({
       from,
