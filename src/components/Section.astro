@@ -1,0 +1,20 @@
+---
+interface Props {
+  id?: string;
+  tone?: 'white' | 'surface' | 'leather';
+  className?: string;
+}
+
+const { id, tone = 'white', className = '' } = Astro.props;
+const toneClass = tone === 'leather'
+  ? 'bg-leather text-chalk dark:bg-[#17100B]'
+  : tone === 'surface'
+    ? 'bg-chalk-surface dark:bg-white/[0.03]'
+    : 'bg-chalk dark:bg-[#1C130D]';
+---
+
+<section id={id} class:list={[toneClass, 'px-4 py-12 sm:px-6 sm:py-16', className]}>
+  <div class="mx-auto max-w-6xl">
+    <slot />
+  </div>
+</section>

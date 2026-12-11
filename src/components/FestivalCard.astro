@@ -1,0 +1,54 @@
+---
+import type { Festival } from '../data/festivals';
+
+interface Props {
+  festival: Festival;
+  index: number;
+}
+
+const { festival, index } = Astro.props;
+---
+
+<article class:list={[
+  'grid items-stretch gap-5 overflow-hidden rounded-3xl border border-leather/10 bg-white shadow-sm dark:border-chalk/10 dark:bg-[#2B2018] lg:grid-cols-2',
+  index % 2 === 1 && 'lg:[&>*:first-child]:order-2',
+]}>
+  <div class="relative min-h-[340px] overflow-hidden lg:min-h-[440px]">
+    <img
+      src={festival.image}
+      alt={festival.alt}
+      loading="lazy"
+      width="1400"
+      height="900"
+      onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80'"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/60 to-transparent"></div>
+    <div class="absolute bottom-5 left-5 rounded-xl bg-mustard px-4 py-3 text-center text-leather-dark shadow-lg">
+      <span class="block text-xs font-bold uppercase tracking-widest">{festival.month}</span>
+      <span class="mt-1 block font-serif text-lg font-bold">{festival.dateLabel}</span>
+    </div>
+  </div>
+  <div class="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+    <p class="text-xs font-bold uppercase tracking-[0.18em] text-teal dark:text-mustard-light">{festival.location}</p>
+    <h3 class="mt-3 font-serif text-3xl font-bold text-leather-dark dark:text-chalk">{festival.name}</h3>
+    <p class="mt-4 leading-relaxed text-leather-muted dark:text-chalk/70">{festival.description}</p>
+    <ul class="mt-5 grid gap-2 sm:grid-cols-2">
+      {festival.highlights.map((highlight) => (
+        <li class="flex items-center gap-2 text-sm font-semibold text-leather-dark dark:text-chalk/90">
+          <span class="size-2 rounded-full bg-mustard"></span>
+          {highlight}
+        </li>
+      ))}
+    </ul>
+    <img
+      src={festival.secondaryImage}
+      alt={festival.secondaryAlt}
+      loading="lazy"
+      width="900"
+      height="560"
+      onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80'"
+      class="mt-6 aspect-[16/8] w-full rounded-xl object-cover"
+    />
+  </div>
+</article>

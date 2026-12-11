@@ -1,0 +1,35 @@
+<section class="rounded-3xl border border-leather/10 bg-chalk-surface p-6 dark:border-chalk/10 dark:bg-white/5 sm:p-8">
+  <p class="text-xs font-bold uppercase tracking-widest text-teal dark:text-mustard-light">Community contact</p>
+  <h2 class="mt-2 font-serif text-3xl font-bold">Ask about a place or event</h2>
+  <form id="heritage-contact" class="mt-6 grid gap-4" novalidate>
+    <label class="grid gap-2 text-sm font-bold">
+      Name
+      <input name="name" required autocomplete="name" class="rounded-xl border border-leather/15 bg-white px-4 py-3 text-leather-dark outline-none focus:border-teal dark:border-chalk/15 dark:bg-[#241A13] dark:text-chalk" />
+    </label>
+    <label class="grid gap-2 text-sm font-bold">
+      Email
+      <input name="email" type="email" required autocomplete="email" class="rounded-xl border border-leather/15 bg-white px-4 py-3 text-leather-dark outline-none focus:border-teal dark:border-chalk/15 dark:bg-[#241A13] dark:text-chalk" />
+    </label>
+    <label class="grid gap-2 text-sm font-bold">
+      Message
+      <textarea name="message" required rows="4" class="resize-y rounded-xl border border-leather/15 bg-white px-4 py-3 text-leather-dark outline-none focus:border-teal dark:border-chalk/15 dark:bg-[#241A13] dark:text-chalk"></textarea>
+    </label>
+    <button type="submit" class="rounded-full bg-teal px-5 py-3 font-bold text-white transition hover:bg-teal-light">Send inquiry</button>
+    <p id="contact-status" class="text-sm font-semibold text-leather-muted dark:text-chalk/70" aria-live="polite"></p>
+  </form>
+</section>
+
+<script is:inline>
+  const form = document.querySelector('#heritage-contact');
+  const status = document.querySelector('#contact-status');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      if (status) status.textContent = 'Please complete each field before sending.';
+      return;
+    }
+    if (status) status.textContent = 'Thank you. Your inquiry has been prepared for the heritage guide team.';
+    form.reset();
+  });
+</script>
